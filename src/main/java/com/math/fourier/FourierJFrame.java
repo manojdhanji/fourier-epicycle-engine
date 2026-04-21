@@ -52,10 +52,37 @@ public class FourierJFrame extends JFrame {
         contentPane.setLayout(new BorderLayout());
         contentPane.add(graphPanel, BorderLayout.CENTER);
 
+        JPanel controls = new JPanel();
+        controls.setLayout(new FlowLayout(FlowLayout.CENTER));
+
         JButton pauseButton = new JButton("Pause");
         pauseButton.addActionListener(e -> togglePause(pauseButton));
+        controls.add(pauseButton);
 
-        contentPane.add(pauseButton, BorderLayout.SOUTH);
+        // --- NEW ZOOM BUTTONS ---
+        JButton zoomInButton = new JButton("Zoom +");
+        zoomInButton.addActionListener(e -> {
+            DrawingContext.setZoom(DrawingContext.getZoom() * 1.1);
+            graphPanel.resetTrace();   // clear old trace
+            graphPanel.repaint();
+        });
+        controls.add(zoomInButton);
+
+        JButton zoomOutButton = new JButton("Zoom -");
+        zoomOutButton.addActionListener(e -> {
+            DrawingContext.setZoom(DrawingContext.getZoom() / 1.1);
+            graphPanel.resetTrace();   // clear old trace
+            graphPanel.repaint();
+        });
+        controls.add(zoomOutButton);
+        JButton closeButton = new JButton("Close");
+        closeButton.addActionListener(e -> {
+            dispose();
+            System.exit(0);
+        });
+        controls.add(closeButton);
+        // Add the panel to SOUTH
+        contentPane.add(controls, BorderLayout.SOUTH);
 
         JFrame.setDefaultLookAndFeelDecorated(true);
         setVisible(true);
