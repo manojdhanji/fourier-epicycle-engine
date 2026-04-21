@@ -1,0 +1,50 @@
+# -----------------------------
+# IntelliJ IDEA
+# -----------------------------
+.idea/
+*.iml
+out/
+
+# -----------------------------
+# Maven
+# -----------------------------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# -----------------------------
+# OS-specific files
+# -----------------------------
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Linux
+*~
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# Eclipse (safe to remove now)
+# -----------------------------
+.project
+.classpath
+.factorypath
+.settings/
+
+# -----------------------------
+# Java
+# -----------------------------
+*.class
+
+# -----------------------------
+# Misc
+# -----------------------------
+*.swp
+*.swo
