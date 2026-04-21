@@ -1,9 +1,11 @@
 package com.math.fourier.model;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 public final class Point2D implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 7853832059265922832L;
 
     private final double x;

@@ -11,11 +11,10 @@ import java.io.InputStream;
 import java.util.List;
 
 public class FourierCoefficientLoader {
-
     private static final ObjectMapper mapper = new ObjectMapper();
 
     public static List<FourierCoefficient> loadFromJson(File file) throws IOException {
-        return mapper.readValue(file, new TypeReference<List<FourierCoefficient>>() {
+        return mapper.readValue(file, new TypeReference<>() {
         });
     }
 
@@ -24,7 +23,7 @@ public class FourierCoefficientLoader {
         if (is == null) {
             throw new FileNotFoundException("Resource not found: " + resourceName);
         }
-        return mapper.readValue(is, new TypeReference<List<FourierCoefficient>>() {
+        return mapper.readValue(is, new TypeReference<>() {
         });
     }
 

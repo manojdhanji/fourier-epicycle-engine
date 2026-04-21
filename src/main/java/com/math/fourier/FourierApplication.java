@@ -41,31 +41,6 @@ public class FourierApplication {
     }
 
     public static void main(String[] args) {
-/*
-		File jsonFile = null;
-		if (args.length > 0) {
-			// User provided an external JSON file
-			jsonFile = new File(args[0]);
-			if (!jsonFile.exists()) {
-				System.err.println("File not found: " + args[0]);
-				System.exit(1);
-			}
-		}
-		List<FourierCoefficient> coeffs;
-		try {
-			if (jsonFile != null) {
-				// Load external file
-				coeffs = FourierCoefficientLoader.loadFromJson(jsonFile);
-			} else {
-				// Load default resource from classpath
-				coeffs = FourierCoefficientLoader.loadFromResource("coeffs.json");
-			}
-		} catch (IOException e) {
-			throw new RuntimeException("Failed to load Fourier coefficients", e);
-		}
-		List<Vector> vectors = FourierVectorBuilder.buildVectors(coeffs);
-		System.out.println(vectors);
-*/
         boolean demoMode = Boolean.getBoolean("demo");
 
         File jsonFile = null;

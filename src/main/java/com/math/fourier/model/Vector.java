@@ -5,12 +5,14 @@ import com.math.fourier.utils.Constants;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.*;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
 public class Vector implements
         Serializable, Observer, Observable, Rotatable, Drawable {
 
+    @Serial
     private static final long serialVersionUID = 6624090426831431120L;
 
     private static final Polygon ARROW_HEAD = new Polygon();

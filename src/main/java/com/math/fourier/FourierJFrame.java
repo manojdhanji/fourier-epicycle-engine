@@ -10,17 +10,18 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.Line2D;
 import java.awt.image.BufferedImage;
+import java.io.Serial;
 import java.util.List;
 
 public class FourierJFrame extends JFrame {
 
+    @Serial
     private static final long serialVersionUID = -7361610486148305576L;
     private final DrawingService drawingService;
     private final List<Vector> vectors;
     private GraphPanel graphPanel;
     private boolean paused = false;
-    private Timer timer;
-    private int stepsPerFrame = 5;
+
     public FourierJFrame(DrawingService drawingService, List<Vector> vectors) {
         super("Fourier Series Demo");
         this.drawingService = drawingService;
@@ -65,17 +66,16 @@ public class FourierJFrame extends JFrame {
     // Animation loop (the heart of the fix)
     // -------------------------------------------------------
     private void startAnimationLoop() {
-        timer = new Timer(16, e -> {
+        new Timer(16, e -> {
             if (!paused) {
-                for (int i = 0; i < stepsPerFrame; i++) {
+                for (int i = 0; i < Constants.STEPS_PER_FRAME; i++) {
                     for (Vector v : vectors) {
                         v.rotate();
                     }
                 }
             }
             graphPanel.repaint();
-        });
-        timer.start();
+        }).start();
     }
 
 
@@ -109,6 +109,7 @@ public class FourierJFrame extends JFrame {
     // -------------------------------------------------------
     class GraphPanel extends JPanel {
 
+        @Serial
         private static final long serialVersionUID = 7023493634750411809L;
         private BufferedImage traceBuffer;
         private Graphics2D traceG;
