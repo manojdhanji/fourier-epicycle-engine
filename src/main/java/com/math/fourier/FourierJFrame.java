@@ -21,6 +21,7 @@ public class FourierJFrame extends JFrame {
     private final List<Vector> vectors;
     private GraphPanel graphPanel;
     private boolean paused = false;
+    private boolean started = false;
 
     public FourierJFrame(DrawingService drawingService, List<Vector> vectors) {
         super("Fourier Series Demo");
@@ -54,6 +55,14 @@ public class FourierJFrame extends JFrame {
 
         JPanel controls = new JPanel();
         controls.setLayout(new FlowLayout(FlowLayout.CENTER));
+
+        // --- New Start Button
+        JButton startButton = new JButton("Start");
+        startButton.addActionListener(e -> {
+            started = true;
+            startButton.setEnabled(false);
+        });
+        controls.add(startButton);
 
         JButton pauseButton = new JButton("Pause");
         pauseButton.addActionListener(e -> togglePause(pauseButton));
@@ -94,7 +103,7 @@ public class FourierJFrame extends JFrame {
     // -------------------------------------------------------
     private void startAnimationLoop() {
         new Timer(16, e -> {
-            if (!paused) {
+            if (started && !paused) {
                 for (int i = 0; i < Constants.STEPS_PER_FRAME; i++) {
                     for (Vector v : vectors) {
                         v.rotate();
@@ -237,36 +246,37 @@ public class FourierJFrame extends JFrame {
 
             double sx0 = DrawingContext.sx(0);
             g2.draw(new Line2D.Double(sx0, 0, sx0, h));
+            if (started) {
+                // ---------------------------------------------------------
+                // Draw vectors (this updates their head positions)
+                // ---------------------------------------------------------
+                g2.setColor(Color.BLACK);
+                g2.setStroke(new BasicStroke(2));
 
-            // ---------------------------------------------------------
-            // Draw vectors (this updates their head positions)
-            // ---------------------------------------------------------
-            g2.setColor(Color.BLACK);
-            g2.setStroke(new BasicStroke(2));
+                for (Vector v : vectors) {
+                    drawingService.draw(v, g2, this);
+                }
 
-            for (Vector v : vectors) {
-                drawingService.draw(v, g2, this);
+                // ---------------------------------------------------------
+                // 6. DRAW NEW TRACE SEGMENT onto the buffer
+                // ---------------------------------------------------------
+                // The tip of the LAST vector is the current trace point
+                Vector last = vectors.get(vectors.size() - 1);
+                double modelX = last.getHead().getX();
+                double modelY = last.getHead().getY();
+
+                double sx = DrawingContext.sx(modelX);
+                double sy = DrawingContext.sy(modelY);
+
+                if (!Double.isNaN(lastSX)) {
+                    traceG.setColor(Color.RED);
+                    traceG.setStroke(new BasicStroke(2f));
+                    traceG.drawLine((int) lastSX, (int) lastSY, (int) sx, (int) sy);
+                }
+
+                lastSX = sx;
+                lastSY = sy;
             }
-
-            // ---------------------------------------------------------
-            // 6. DRAW NEW TRACE SEGMENT onto the buffer
-            // ---------------------------------------------------------
-            // The tip of the LAST vector is the current trace point
-            Vector last = vectors.get(vectors.size() - 1);
-            double modelX = last.getHead().getX();
-            double modelY = last.getHead().getY();
-
-            double sx = DrawingContext.sx(modelX);
-            double sy = DrawingContext.sy(modelY);
-
-            if (!Double.isNaN(lastSX)) {
-                traceG.setColor(Color.RED);
-                traceG.setStroke(new BasicStroke(2f));
-                traceG.drawLine((int) lastSX, (int) lastSY, (int) sx, (int) sy);
-            }
-
-            lastSX = sx;
-            lastSY = sy;
         }
 
         public void resetTrace() {
