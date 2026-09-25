@@ -52,7 +52,7 @@ The reconstruction is:
 ```text
 z(t) = Σ Cₙ · e^(i 2π n t)
 ```
-This is literally the head to tail rule - sum of all rotating vectos
+This is literally the head-to-tail rule - sum of all rotating vectos
 Before, we had:
 
 - 𝑧[𝑘]: discrete samples of the shape
